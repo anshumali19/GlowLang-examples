@@ -1,9 +1,8 @@
 # gdu (Glow Dependency Utility)
 
-`gdu` is GlowLang's package manager. It is a single C program (`gdu.c`, linked with SQLite and
-OpenSSL's libcrypto) that installs packages from the
-[GlowLang-packages](https://github.com/anshumali19/GlowLang-packages) registry, tracks a
-project's dependencies and can install the GlowLang toolchain itself.
+Use [the package manager built by GlowLang-core](https://github.com/anshumali19/GlowLang-core/tree/main/tools/gdu)
+for the commands below. The older C source in this directory lacks the
+signed registry check. The core build produces `bin/gdu` with `make tools`.
 
 ## Commands
 
@@ -31,9 +30,15 @@ project's dependencies and can install the GlowLang toolchain itself.
 
 ## Where packages come from
 
-`gdu install <name>` first looks for the package in a local GlowLang `lib/` folder, then downloads
-`packages/<name>/<name>.glow` from the registry on GitHub (via `curl`). If neither has it, the
-install fails with an error.
+For a package install, core checks the project cache first, then a URL
+from `Glow.deps` if supplied, then the project's `lib/<name>.glow`.
+If none supplies a file, it looks in the registry. A registry download
+must match the entry for `packages/<name>/<name>.glow` in the signed
+`SHA256SUMS`. That check applies to registry downloads only.
+
+The registry holds one source file per package. A version label alone
+cannot recover an older file. If `Glow.lock` contains a checksum for the
+package, the file must match it regardless of the source.
 
 ## How programs load packages
 
