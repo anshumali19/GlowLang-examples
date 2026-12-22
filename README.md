@@ -1,16 +1,17 @@
 # GlowLang Examples
 
 Small, complete programs that show how to build things with
-[GlowLang](https://github.com/anshumali19/GlowLang-core). Every example here runs with the
-current GlowLang release built from GlowLang-core.
+[GlowLang](https://github.com/anshumali19/GlowLang-core). Run each program from its own
+directory. Use the runtime, bundled libraries and package manager from
+the same core build.
 
 | Example | What it shows | Needs |
 |---------|---------------|-------|
 | [`http_server`](http_server) | A web server with routes, using the built-in `http` module and a `blueprint` | — |
 | [`json_parser`](json_parser) | `json.parse` / `json.stringify`, path queries and pretty-printing | `gdu install json` |
 | [`db_connector`](db_connector) | Creating, filling and querying a SQLite database | `gdu install database` |
-| [`ai_example`](ai_example) | SIMD matrix multiplication and a small neural network | `gdu install ai` |
-| [`ai_example/csv_ai_training.glow`](ai_example/csv_ai_training.glow) | Training a linear model on a CSV file with the bundled `dataframe` and `glowtorch` libraries | — |
+| [`ai_example`](ai_example) | Matrix multiplication and a small neural network | `gdu install ai` |
+| [`ai_example/csv_ai_training.glow`](ai_example/csv_ai_training.glow) | Displays the CSV, then fits a linear model to three age and target pairs defined in the script | — |
 | [`flagship_showcase`](flagship_showcase) | Native modules together: JSON, BLAKE3, INT4 weights, socket polling, PNG headers | — |
 
 ## Running an example
@@ -24,6 +25,19 @@ glowlang run app.glow
 `gdu install` puts the package in `.glow_pkg/` inside the example folder, where `use "json"`
 finds it.
 
+## What to check
+
+- The JSON example prints `Country: India` before the formatted JSON.
+- Run the database example in a folder without an existing `users.db`.
+  It drops the users table, reports two users older than 28 and deletes
+  the database file on completion.
+- The matrix product is `[2, 4, 6, 8]`. Run `glowlang run csv_ai_training.glow`
+  separately in `ai_example`. Changing the CSV changes the displayed
+  table. The training values come from the tensor assignments.
+- In `flagship_showcase`, run `glowlang run enterprise_sovereign_pipeline.glow`.
+  It reads dimensions of 1920 by 1080 from a constructed PNG header.
+- See the [HTTP instructions](http_server/README.md) to start and stop the server.
+
 ## Installing GlowLang
 
 * **Pre-built:** download an archive from the
@@ -34,7 +48,8 @@ finds it.
   libraries (`dataframe`, `glowtorch`, `tensor_utils`) need the `lib/` folder that comes with
   GlowLang next to the `glowlang` binary.
 
-To build only `gdu`: `cd gdu && gcc gdu.c -o gdu -O2 -lsqlite3 -lcrypto`.
+To build only `gdu`, run `make tools` in GlowLang-core. The older
+[local copy](gdu/GDU_DESIGN.md) lacks the signed registry check.
 
 ## Contributing
 
