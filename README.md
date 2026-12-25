@@ -49,8 +49,8 @@ finds it.
   libraries (`dataframe`, `glowtorch`, `tensor_utils`) need the `lib/` folder that comes with
   GlowLang next to the `glowlang` binary.
 
-To build only `gdu`, run `make tools` in GlowLang-core. The older
-[local copy](gdu/GDU_DESIGN.md) lacks the signed registry check.
+To build only `gdu`, run `make tools` in GlowLang-core. [`gdu`](gdu/GDU_DESIGN.md) holds a copy of its
+source from GlowLang 1.17.1, with the signed registry check.
 
 ## Contributing
 
