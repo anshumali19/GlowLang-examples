@@ -1,8 +1,17 @@
 # gdu (Glow Dependency Utility)
 
-Use [the package manager built by GlowLang-core](https://github.com/anshumali19/GlowLang-core/tree/main/tools/gdu)
-for the commands below. The older C source in this directory lacks the
-signed registry check. The core build produces `bin/gdu` with `make tools`.
+This folder is a copy of [`tools/gdu`](https://github.com/anshumali19/GlowLang-core/tree/v1.17.1/tools/gdu) from
+GlowLang 1.17.1. Changes are made in GlowLang-core, and GlowLang comes with `gdu` already built. To build this
+copy on Linux:
+
+```bash
+gcc -O2 gdu.c -o gdu -lcrypto
+```
+
+`gdu` is GlowLang's package manager. It is a single C program (`gdu.c`, linked with SQLite and
+OpenSSL's libcrypto) that installs packages from the
+[GlowLang-packages](https://github.com/anshumali19/GlowLang-packages) registry, tracks a
+project's dependencies and can install the GlowLang toolchain itself.
 
 ## Commands
 
@@ -15,7 +24,9 @@ signed registry check. The core build produces `bin/gdu` with `make tools`.
 | `gdu remove <pkg>` | Remove a dependency and its file |
 | `gdu resolve` | Resolve versions and write `Glow.lock` (with SHA-256 checksums) |
 | `gdu verify [pkg]` | Check installed packages against their SHA-256 checksums |
-| `gdu list`, `gdu info <pkg>`, `gdu search <query>`, `gdu outdated` | Inspect packages |
+| `gdu list`, `gdu info <pkg>`, `gdu outdated` | Inspect packages |
+| `gdu search <text>` | Search the registry's `index.txt` by name and description |
+| `gdu publish <pkg> <version>` | Write `publish/packages/<pkg>/` for a pull request to the registry; uploads nothing |
 | `gdu cache list`, `gdu cache clean` | Manage the download cache |
 | `gdu install glowlang` | Download the latest GlowLang release and add it to PATH |
 | `gdu run <file>` | Run a GlowLang script |
@@ -30,15 +41,27 @@ signed registry check. The core build produces `bin/gdu` with `make tools`.
 
 ## Where packages come from
 
-For a package install, core checks the project cache first, then a URL
-from `Glow.deps` if supplied, then the project's `lib/<name>.glow`.
-If none supplies a file, it looks in the registry. A registry download
-must match the entry for `packages/<name>/<name>.glow` in the signed
-`SHA256SUMS`. That check applies to registry downloads only.
+`gdu install <name>` takes the package from the download cache, from the URL given in
+`Glow.deps`, from a local GlowLang `lib/` folder, or else downloads
+`packages/<name>/<name>.glow` from the registry on GitHub, in that order. If none has it, the
+install fails with an error.
 
-The registry holds one source file per package. A version label alone
-cannot recover an older file. If `Glow.lock` contains a checksum for the
-package, the file must match it regardless of the source.
+The registry's root holds `index.txt`, one `name<TAB>version<TAB>description` line per
+package, which `gdu search` reads. The `GDU_REGISTRY` environment variable points gdu at
+another copy of the registry (an `https://` URL, or `http://` to this machine);
+`tests/test_gdu.glow` in GlowLang-core uses it.
+
+A package from the registry must match its line in the registry's `SHA256SUMS`, and that list must be
+signed with the GlowLang release key (`SHA256SUMS.sig`, checked against `RELEASE_KEY` in `gdu.c`).
+Otherwise it is not installed. A package from a URL of your own has no such signature; pin it with
+`Glow.lock`.
+
+Downloads run `curl` with an argument list, never through a shell, into
+`.glow_pkg/.cache/download.tmp`. When `Glow.lock` has a checksum for the package, the file must
+match it before it is copied into `.glow_pkg/`; a download or a cached copy that does not match
+is deleted and the install fails (exit code 1). Names (letters, digits, `_`, `-`), versions and
+URLs (`https://`, or `http://` to 127.0.0.1 or localhost) are checked where they are read, since
+they become file names and download addresses.
 
 ## How programs load packages
 
