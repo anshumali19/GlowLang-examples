@@ -52,20 +52,20 @@ optim.init([model.weight, model.bias], 0.0005)
 show ""
 show "[4] Training Model across 20 Epochs..."
 let epoch = 1
-while epoch <= 20:
+loop when epoch <= 20:
     optim.zero_grad()
     let pred = model.forward(X)
     let loss = loss_fn.forward(pred, Y)
     loss.backward(none)
     optim.step()
     
-    if epoch == 1:
+    when epoch == 1:
         show "  Epoch  1 | Loss: ", tensor.get(loss.data, 0)
     end
-    if epoch == 10:
+    when epoch == 10:
         show "  Epoch 10 | Loss: ", tensor.get(loss.data, 0)
     end
-    if epoch == 20:
+    when epoch == 20:
         show "  Epoch 20 | Loss: ", tensor.get(loss.data, 0)
     end
     epoch = epoch + 1

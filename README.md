@@ -1,7 +1,8 @@
 # GlowLang Examples
 
 Small, complete programs that show how to build things with
-[GlowLang](https://github.com/anshumali19/GlowLang-core). Run each program from its own
+[GlowLang](https://github.com/anshumali19/GlowLang-core). They use words added in
+GlowLang 1.17.1, such as `give back` and `loop when`, so they need that version or newer. Run each program from its own
 directory. Use the runtime, bundled libraries and package manager from
 the same core build.
 
