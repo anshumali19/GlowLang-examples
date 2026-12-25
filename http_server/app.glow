@@ -15,7 +15,7 @@ blueprint App:
     # returns the response body.
     action route(path, handler):
         self.routes[path] = handler
-        return self
+        give back self
     end
 
     action respond(client, status, body):
@@ -28,27 +28,27 @@ blueprint App:
     action path_of(request):
         let first_line = request.split("\r\n")[0]
         let parts = first_line.split(" ")
-        if len(parts) < 2:
-            return "/"
+        when len(parts) < 2:
+            give back "/"
         end
-        return parts[1]
+        give back parts[1]
     end
 
     action start():
         let server = http.listen(self.port)
         show f"Server listening on http://localhost:{self.port}"
-        while true:
+        loop when true:
             let client = http.accept(server)
             let request = http.read(client)
-            if request is none:
+            when request is none:
                 http.close(client)
                 skip
             end
             let path = self.path_of(request)
             let handler = self.routes.get(path)
-            if handler is none:
+            when handler is none:
                 self.respond(client, "404 Not Found", "No route for " + path)
-            else:
+            otherwise:
                 self.respond(client, "200 OK", handler(path))
             end
             self.served = self.served + 1
@@ -58,6 +58,6 @@ blueprint App:
 end
 
 let app = App(8080)
-app.route("/", lambda(path): "Welcome to GlowLang!")
-app.route("/hello", lambda(path): "Hello from a GlowLang blueprint")
+app.route("/", func(path): "Welcome to GlowLang!")
+app.route("/hello", func(path): "Hello from a GlowLang blueprint")
 app.start()
