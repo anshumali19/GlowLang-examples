@@ -50,7 +50,7 @@ finds it.
   GlowLang next to the `glowlang` binary.
 
 To build only `gdu`, run `make tools` in GlowLang-core. [`gdu`](gdu/GDU_DESIGN.md) holds a copy of its
-source from GlowLang 1.17.1, with the signed registry check.
+source from GlowLang 1.17.2, with the signed registry check.
 
 ## Contributing
 

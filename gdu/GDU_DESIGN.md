@@ -1,7 +1,7 @@
 # gdu (Glow Dependency Utility)
 
-This folder is a copy of [`tools/gdu`](https://github.com/anshumali19/GlowLang-core/tree/v1.17.1/tools/gdu) from
-GlowLang 1.17.1. Changes are made in GlowLang-core, and GlowLang comes with `gdu` already built. To build this
+This folder is a copy of [`tools/gdu`](https://github.com/anshumali19/GlowLang-core/tree/v1.17.2/tools/gdu) from
+GlowLang 1.17.2. Changes are made in GlowLang-core, and GlowLang comes with `gdu` already built. To build this
 copy on Linux:
 
 ```bash
@@ -29,7 +29,7 @@ project's dependencies and can install the GlowLang toolchain itself.
 | `gdu publish <pkg> <version>` | Write `publish/packages/<pkg>/` for a pull request to the registry; uploads nothing |
 | `gdu cache list`, `gdu cache clean` | Manage the download cache |
 | `gdu install glowlang` | Download the latest GlowLang release and add it to PATH |
-| `gdu run <file>` | Run a GlowLang script |
+| `gdu run <file> [arguments]` | Run a GlowLang script with the `glowlang` next to `gdu`, and exit with its exit code |
 
 ## Files
 
