@@ -1,13 +1,16 @@
 # GlowLang Examples
 
 Small, complete programs that show how to build things with
-[GlowLang](https://github.com/anshumali19/GlowLang-core). They use words added in
-GlowLang 1.17.1, such as `give back` and `loop when`, so they need that version or newer. Run each program from its own
-directory. Use the runtime, bundled libraries and package manager from
+[GlowLang](https://github.com/anshumali19/GlowLang-core). The original examples use words added in
+GlowLang 1.17.1, such as `give back` and `loop when`, so they need that version or newer.
+The new report examples need **1.17.6**. Run each program from its own directory. Use the runtime, bundled libraries and package manager from
 the same core build.
 
 | Example | What it shows | Needs |
 |---------|---------------|-------|
+| [`reports/workbook.glow`](reports/workbook.glow) | Export records to an Excel sheet | GlowLang 1.17.6 |
+| [`reports/compress.glow`](reports/compress.glow) | Pack a report and unpack it with a 1 KiB limit | GlowLang 1.17.6 |
+| [`reports/draft.glow`](reports/draft.glow) | Prepare a mail attachment offline | GlowLang 1.17.6 |
 | [`http_server`](http_server) | A web server with routes, using the built-in `http` module and a `blueprint` | — |
 | [`json_parser`](json_parser) | `json.parse` / `json.stringify`, path queries and pretty-printing | `gdu install json` |
 | [`db_connector`](db_connector) | Creating, filling and querying a SQLite database | `gdu install database` |
@@ -25,6 +28,23 @@ glowlang run app.glow
 
 `gdu install` puts the package in `.glow_pkg/` inside the example folder, where `use "json"`
 finds it.
+
+## Report examples in 1.17.6
+
+Run these from the repository root in a fresh checkout.
+
+```bash
+cd reports
+glowlang run workbook.glow
+glowlang run compress.glow
+glowlang run draft.glow
+```
+
+The workbook contains an Orders sheet with two records. Move `orders.xlsx` before
+running the example again because `excel.write` refuses to overwrite it.
+The gzip example prints `Tea,12.50`. The default output limit is 64 MiB.
+The mail example prints `Daily orders orders.csv.gz` without connecting to a server.
+To deliver a draft, `mail.send(server, note)` needs an SMTP server configuration.
 
 ## What to check
 

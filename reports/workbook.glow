@@ -1,0 +1,3 @@
+let orders = [{"Item": "Tea", "Total": 12.5}, {"Item": "Coffee", "Total": 18}]
+excel.write("orders.xlsx", orders, "Orders")
+show "Created orders.xlsx"

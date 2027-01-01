@@ -1,0 +1,7 @@
+use "mail"
+
+let data = gzip.pack("Tea,12.50")
+let note = {"from": mail.address("shop@example.com", "Tea Shop"),
+            "to": "orders@example.com", "subject": "Daily orders",
+            "text": "The report is attached.", "files": [mail.file("orders.csv.gz", data)]}
+show note["subject"], note["files"][0]["name"]
