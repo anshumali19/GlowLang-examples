@@ -1,7 +1,7 @@
 # gdu (Glow Dependency Utility)
 
-This folder is a copy of [`tools/gdu`](https://github.com/anshumali19/GlowLang-core/tree/v1.17.2/tools/gdu) from
-GlowLang 1.17.2. Changes are made in GlowLang-core, and GlowLang comes with `gdu` already built. To build this
+This folder is a copy of [`tools/gdu`](https://github.com/anshumali19/GlowLang-core/tree/v1.17.8/tools/gdu) from
+GlowLang 1.17.8. Changes are made in GlowLang-core, and GlowLang comes with `gdu` already built. To build this
 copy on Linux:
 
 ```bash

@@ -70,7 +70,7 @@ To deliver a draft, `mail.send(server, note)` needs an SMTP server configuration
   GlowLang next to the `glowlang` binary.
 
 To build only `gdu`, run `make tools` in GlowLang-core. [`gdu`](gdu/GDU_DESIGN.md) holds a copy of its
-source from GlowLang 1.17.2, with the signed registry check.
+source from GlowLang 1.17.8, with the signed registry check.
 
 ## Contributing
 
